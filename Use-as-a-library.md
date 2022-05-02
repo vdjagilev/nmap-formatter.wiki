@@ -116,7 +116,7 @@ func main() {
 						// Attempt https then
 						resp, err = sendRequest(host.HostAddress.Address, port.PortID, true)
 						if err != nil {
-							// Still fail, no point in continuing
+							// Still fail, continue to the next port, if any
 							log.Printf("Fail https: %s:%d: %v", host.HostAddress.Address, port.PortID, err)
 							continue
 						}
