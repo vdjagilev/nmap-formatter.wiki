@@ -1,5 +1,7 @@
 You can use your own custom templates (HTML or Markdown) for the output. Basic example is shown here:
 
+NB! Be careful in using custom templates and parsing unverified data, even though golang template engine has certain protection measures against XSS in HTML templates, it's still advised to be vigilant about the data from unknown sources and templates from unknown sources. Review them carefully.
+
 ## Markdown
 
 Template:
