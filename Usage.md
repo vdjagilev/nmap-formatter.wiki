@@ -44,6 +44,8 @@ cat nmap.xml | nmap-formatter json | jq
 
 ## More Advanced Usage Examples
 
+### Examples with JQ
+
 List all the found ports and count them:
 
 ```bash
@@ -96,6 +98,19 @@ Display host IP addresses that have filtered ports:
 ```bash
 nmap-formatter json nmap.xml | jq '.Host[]? | . as $host | .Port[]? | select(.State.State == "filtered") | .PortID | $host.HostAddress.Address'
 ```
+
+### Example with JQ & Nikto
+
+Scan just found http services with [Nikto](https://cirt.net/nikto2) web-server scanner:
+
+```bash
+nmap-formatter json nmap.xml | jq -r '.Host[]? | . as $host | .Port[]? | . as $port | select(.Service.Name== "http") | [$host.HostAddress.Address, $port.PortID] | @tsv' | awk '{ print "-host "$1" -port "$2 }' | xargs -n4 nikto
+# We extract address and port with the help of jq tool, print them separately with \t
+# Like this: 192.168.1.1 80, and using awk we print arguments for `nikto` web-server scanner
+# We use then xargs to pass those arguments to nikto itself
+```
+
+NB! In some cases it's definitely easier to use [Grepable Output](https://nmap.org/book/output-formats-grepable-output.html) (nmap option `-oG`) instead of this approach, this one has been made simply as a proof of concept.
 
 ## Flags and Output Options
 
