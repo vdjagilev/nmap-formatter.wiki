@@ -13,7 +13,7 @@ Installation can be done using various methods, simplest on is to use `go instal
 go install github.com/vdjagilev/nmap-formatter@latest
 ```
 
-Check out Installation wiki page, more methods are shown there.
+Check out [[Installation|installation]] wiki page, more methods are shown there.
 
 ## Basic usage
 
