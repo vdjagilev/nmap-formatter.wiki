@@ -2,7 +2,7 @@ Various ways to install this app are listed here.
 
 ## Go Install
 
-You need to have go installed on the system
+You need to have [go](https://go.dev) installed on the system
 
 ```bash
 go install github.com/vdjagilev/nmap-formatter@latest
