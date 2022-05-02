@@ -24,7 +24,7 @@ Command:
 nmap-formatter md example.xml --md-use-template example.md
 ```
 
-Example:
+Output:
 
 ```markdown
 # Scanning
