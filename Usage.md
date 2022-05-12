@@ -1,5 +1,13 @@
 ## Basic Usage
 
+Export nmap scan results using `-oX` option in nmap:
+
+```bash
+nmap -A -T4 -oX nmap.xml [target]
+```
+
+Choose format (html, csv, markdown or json) and use with nmap formatter
+
 ```
 nmap-formatter [html|csv|md|json] [path-to-nmap.xml] [flags]
 ```
