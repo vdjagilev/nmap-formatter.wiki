@@ -9,7 +9,7 @@ nmap -A -T4 -oX nmap.xml [target]
 Choose format (html, csv, markdown or json) and use with nmap formatter
 
 ```
-nmap-formatter [html|csv|md|json] [path-to-nmap.xml] [flags]
+nmap-formatter [html|csv|md|json|dot] [path-to-nmap.xml] [flags]
 ```
 
 Or alternatively you can read file from stdin and parse it
