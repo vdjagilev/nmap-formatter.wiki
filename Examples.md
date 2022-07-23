@@ -61,3 +61,16 @@ cat example.json | nmap-formatter json | jq
 Screenshot:
 
 ![nmap-example-json](https://user-images.githubusercontent.com/2762286/166216955-a395961e-1811-44f8-9554-3447fc560103.png)
+
+## Graphviz (dot)
+
+Command:
+
+```bash
+cat example.xml | nmap-formatter dot | dot -Tsvg > test.svg
+```
+
+Screenshot of the SVG file opened in the browser:
+
+![nmap-example-dot](https://user-images.githubusercontent.com/2762286/180618635-f5f7f248-789b-467a-ace8-907afed6e1cc.png)
+
