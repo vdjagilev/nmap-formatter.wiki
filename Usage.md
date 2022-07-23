@@ -184,5 +184,7 @@ This command is applicable only in _HTML_ & _Markdown_ templates.
 | ---- | ----------- | ------- | --------------- |
 | `--json-pretty` | Pretty print of JSON output | `false` | `--json-pretty=true` |
 
+#### DOT (Graphviz)
 
+N/A
 
