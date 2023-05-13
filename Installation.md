@@ -22,7 +22,7 @@ docker run -v /path/to/xml/file.xml:/opt/file.xml ghcr.io/vdjagilev/nmap-formatt
 Choose version from Release page, choose correct architecture and download it:
 
 ```bash
-VERSION=v2.0.3
+VERSION=v2.1.0
 curl https://github.com/vdjagilev/nmap-formatter/releases/download/$VERSION/nmap-formatter-linux-amd64.tar.gz --output nmap-formatter.tar.gz -L
 tar -xzvf nmap-formatter.tar.gz
 ./nmap-formatter --help
