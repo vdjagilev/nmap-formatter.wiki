@@ -74,3 +74,23 @@ Screenshot of the SVG file opened in the browser:
 
 ![nmap-example-dot](https://user-images.githubusercontent.com/2762286/180618635-f5f7f248-789b-467a-ace8-907afed6e1cc.png)
 
+## SQLite
+
+The `example` file here is radialnet.xml taken from here: https://github.com/nmap/nmap/blob/master/zenmap/radialnet/share/sample/nmap_example.xml
+
+Command:
+
+```bash
+cat example.xml | nmap-formatter sqlite
+```
+
+Open `nmap.sqlite` file.
+
+A unique scan with joined IP/hostname addresses (`nf_` prefix in database tables are nmap-formatter specific columns)
+![image](https://github.com/vdjagilev/nmap-formatter/assets/2762286/05d390d0-8686-4db4-ac17-672ff9bb708d)
+
+A case with ports:
+
+![image](https://github.com/vdjagilev/nmap-formatter/assets/2762286/35b4e0f8-b363-41e1-a98d-6e4c72306c68)
+
+SQLite database allows to query all kinds of data very flexibly and SQLite format is easily transferrable.
