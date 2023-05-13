@@ -188,3 +188,10 @@ This command is applicable only in _HTML_ & _Markdown_ templates.
 
 N/A
 
+#### SQLite
+
+| Flag | Description | Default | Example    |
+| ---- | ----------- | ------- | ------- |
+| `--sqlite-dsn` | A location to SQLite database (DSN) | `nmap.sqlite` | `file:nmap.db?shared=true` |
+| `--scan-id` | A unique scan ID that would allow you to populate scan table with unique identifiers | uniquely generated UUID | `my-scan` |
+
