@@ -38,3 +38,21 @@ go build
 # or 
 go run . html path/to/nmap.xml
 ```
+
+## NixOS
+
+Install temporarily
+
+```bash
+# nix-shell
+nix-shell -p nmap-formatter
+```
+
+or
+
+```bash
+# nix-env
+nix-env -iA nixos.nmap-formatter
+```
+
+Thanks to [Fabian Affolter](https://github.com/fabaff) <[mail@fabian-affolter.ch](mailto:mail@fabian-affolter.ch)> for maintaining NixOS part.
