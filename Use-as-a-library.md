@@ -9,7 +9,7 @@ import (
 	"encoding/xml"
 	"os"
 
-	"github.com/vdjagilev/nmap-formatter/formatter"
+	"github.com/vdjagilev/nmap-formatter/v2/formatter"
 )
 
 func main() {
@@ -73,7 +73,7 @@ import (
 	"net/http"
 	"os"
 
-	"github.com/vdjagilev/nmap-formatter/formatter"
+	"github.com/vdjagilev/nmap-formatter/v2/formatter"
 )
 
 func sendRequest(address string, port int, https bool) (*http.Response, error) {
@@ -105,31 +105,36 @@ func main() {
 
 	for _, host := range nmap.Host {
 		// If host is up and receiving connections
-		if host.Status.State == "up" {
-			// Iterating over all ports on that host
-			for _, port := range host.Port {
-				// If this port is has http service on it
-				if port.Service.Name == "http" {
-					resp, err := sendRequest(host.HostAddress.Address, port.PortID, false)
+		if host.Status.State != "up" {
+			continue
+		}
+
+		// Iterating over all ports on that host
+		for _, port := range host.Port {
+			// If this port is has http service on it
+			if port.Service.Name == "http" {
+				for _, addr := range host.HostAddress {
+					resp, err := sendRequest(addr.Address, port.PortID, false)
 					if err != nil {
-						log.Printf("Fail http: %s:%d: %v", host.HostAddress.Address, port.PortID, err)
+						log.Printf("Fail http: %s:%d: %v", addr.Address, port.PortID, err)
 						// Attempt https then
-						resp, err = sendRequest(host.HostAddress.Address, port.PortID, true)
+						resp, err = sendRequest(addr.Address, port.PortID, true)
 						if err != nil {
 							// Still fail, continue to the next port, if any
-							log.Printf("Fail https: %s:%d: %v", host.HostAddress.Address, port.PortID, err)
+							log.Printf("Fail https: %s:%d: %v", addr.Address, port.PortID, err)
 							continue
 						}
 					}
 					defer resp.Body.Close()
 
-					log.Printf("Req: %s:%d --->", host.HostAddress.Address, port.PortID)
-					log.Printf("Res: %s:%d: %d <---", host.HostAddress.Address, port.PortID, resp.StatusCode)
+					log.Printf("Req: %s:%d --->", addr.Address, port.PortID)
+					log.Printf("Res: %s:%d: %d <---", addr.Address, port.PortID, resp.StatusCode)
 				}
 			}
 		}
 	}
 }
+
 ```
 
 ## Use NMAP to create simplest CSV
