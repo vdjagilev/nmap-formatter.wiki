@@ -132,6 +132,53 @@ func main() {
 }
 ```
 
-```go
+## Use NMAP to create simplest CSV
 
+```go
+package main
+
+import (
+	"encoding/xml"
+	"fmt"
+	"os"
+	"strings"
+
+	"github.com/vdjagilev/nmap-formatter/v2/formatter"
+)
+
+func main() {
+
+	// usage: go run use_as_csv.go <path_to_nmap_xml_file>
+
+	var nmap formatter.NMAPRun
+	content, err := os.ReadFile(os.Args[1])
+	if err != nil {
+		panic(err)
+	}
+	// Unmarshal XML and map structure(s) fields accordingly
+	if err = xml.Unmarshal(content, &nmap); err != nil {
+		panic(err)
+	}
+
+	// Print CSV headers for host address and joined ports
+	fmt.Println("address;ports")
+
+	// Use as CSV: Iterate over hosts and print their addresses and joined ports
+	for _, host := range nmap.Host {
+		if host.Status.State != "up" {
+			continue
+		}
+
+		// Print host address
+		fmt.Printf("%s;", host.JoinedAddresses(","))
+		// Print joined ports
+		for i, port := range host.Port {
+			if i != 0 {
+				fmt.Print(",")
+			}
+			fmt.Printf("%d/%s", port.PortID, strings.ToLower(port.Protocol))
+		}
+		fmt.Println()
+	}
+}
 ```
