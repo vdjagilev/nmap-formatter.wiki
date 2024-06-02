@@ -9,7 +9,7 @@ nmap -A -T4 -oX nmap.xml [target]
 Choose format (html, csv, markdown or json) and use with nmap formatter
 
 ```
-nmap-formatter [html|csv|md|json|dot] [path-to-nmap.xml] [flags]
+nmap-formatter [html|csv|md|json|dot|sqlite|excel|d2] [path-to-nmap.xml] [flags]
 ```
 
 Or alternatively you can read file from stdin and parse it
@@ -51,6 +51,16 @@ cat nmap.xml | nmap-formatter json | jq
 ```
 
 ## More Advanced Usage Examples
+
+### Example with filters
+
+There is an option for filters in nmap-formatter, example of such command:
+
+```bash
+cat nmap.xml | nmap-formatter json --filter ".Status.State == 'up' && any(.Port, { .PortID == 22})" | jq
+```
+
+Would return only those hosts, that are **not** offline (state is **up**) and which have any `.Port` (this is a list) of `22`.
 
 ### Examples with JQ
 
@@ -149,11 +159,19 @@ This command is applicable only in _HTML_ & _Markdown_ templates.
 
 ### Output Options
 
+Common options that are applied for all formats/files
+
+| Flag | Description | Default | Example |
+| ---- | ----------- | ------- | ------- |
+| `--filter` | Filter each host by using query expression language https://expr-lang.org/ which is applied to `Host` struct | `[]` | `--filter '.Status.State == "up" && any(.Port, { .PortID in [80,443] })'` or can be added multiple options (would be applied with AND rule) |
+| `--skip-down-hosts` | Adds new filter in front of all other filter that removes hosts that are offline | `false` | `--skip-down-hosts=true` |
+
 #### HTML
 
 | Flag | Description | Default | Example         |
 | ---- | ----------- | ------- | --------------- |
-| `--html-skip-down-hosts` | Skip hosts that are down (offline/unable to connect), so they won't be shown in the output | `true` | `--html-skip-down-hosts=false` |
+| `--html-skip-header` | Skips header (title) in HTML output | `false` | `--html-skip-header=true` |
+| `--html-skip-toc` | Skips **t**able **o**f **c**ontents in HTML output | `false` | `--html-skip-toc=true` |
 | `--html-skip-summary` | Skip summary, it won't show various meta information about the scan | `false` | `--html-skip-summary=false` |
 | `--html-skip-traceroute` | Skip traceroute information (from the machine that ran nmap to the target) | `false` | `--html-skip-traceroute=false` | 
 | `--html-skip-metrics` | Skip miscellaneous metrics information | `false` | `--html-skip-metrics=true` |
@@ -165,7 +183,8 @@ This command is applicable only in _HTML_ & _Markdown_ templates.
 
 | Flag | Description | Default | Example         |
 | ---- | ----------- | ------- | --------------- |
-| `--md-skip-down-hosts` | Skip hosts that are down (offline/unable to connect), so they won't be shown in the output | `true` | `--md-skip-down-hosts=false` |
+| `--md-skip-header` | Skips header (title) in Markdown | `false` | `--md-skip-header=true` |
+| `--md-skip-toc` | Skips **t**able **o**f **c**ontents in Markdown | `false` | `--md-skip-toc=true` |
 | `--md-skip-summary` | Skip summary, it won't show various meta information about the scan | `false` | `--md-skip-summary=false` |
 | `--md-skip-traceroute` | Skip traceroute information (from the machine that ran nmap to the target) | `false` | `--md-skip-traceroute=false` |
 | `--md-skip-metrics` | Skip miscellaneous metrics information | `false` | `--md-skip-metrics=true` |
@@ -174,9 +193,7 @@ This command is applicable only in _HTML_ & _Markdown_ templates.
 
 #### CSV
 
-| Flag | Description | Default | Example         |
-| ---- | ----------- | ------- | --------------- |
-| `--csv-skip-down-hosts` | Skip hosts that are down (offline/unable to connect), so they won't be shown in the output | `true` | `--csv-skip-down-hosts=false` |
+N/A
 
 #### JSON
 
@@ -195,3 +212,6 @@ N/A
 | `--sqlite-dsn` | A location to SQLite database (DSN) | `nmap.sqlite` | `file:nmap.db?shared=true` |
 | `--scan-id` | A unique scan ID that would allow you to populate scan table with unique identifiers | uniquely generated UUID | `my-scan` |
 
+#### D2
+
+N/A
