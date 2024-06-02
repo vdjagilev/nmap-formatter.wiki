@@ -94,3 +94,25 @@ A case with ports:
 ![image](https://github.com/vdjagilev/nmap-formatter/assets/2762286/35b4e0f8-b363-41e1-a98d-6e4c72306c68)
 
 SQLite database allows to query all kinds of data very flexibly and SQLite format is easily transferrable.
+
+## Excel
+
+Excel output looks like this:
+
+```bash
+cat example.xml | nmap-formatter excel > example.xlsx
+```
+
+![example](https://github.com/vdjagilev/nmap-formatter/assets/2762286/90f184e5-53cd-4da8-a98c-cd05dbf2e496)
+
+## D2 lang
+
+The D2 lang (https://d2lang.com/tour/intro) is very flexible diagram scripting language that can help you to build quite nice graphs.
+
+Notice: It's faster to generate SVG instead
+
+```bash
+cat example.xml | nmap-formatter d2 | d2 --theme 200 --layout elk example.png
+```
+
+![example.png](https://github.com/vdjagilev/nmap-formatter/assets/2762286/2350e34b-c545-4e17-b283-83248d8163b3)
