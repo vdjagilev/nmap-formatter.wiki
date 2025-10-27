@@ -200,6 +200,7 @@ N/A
 | Flag | Description | Default | Example         |
 | ---- | ----------- | ------- | --------------- |
 | `--json-pretty` | Pretty print of JSON output | `false` | `--json-pretty=true` |
+| `--json-snake-case` | Support for snake case for JSON output | `false` | `--json-snake-case` |
 
 #### DOT (Graphviz)
 
